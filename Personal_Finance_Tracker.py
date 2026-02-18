@@ -43,9 +43,28 @@ def validation():
             if mandatory_expenses < 0:
                 print("Expenses can't be less than zero!")
                 continue
+            elif mandatory_expenses > monthly_salary:
+                print("Expenses can't be more than salary!")
+                continue
             break
         except ValueError:
             print("You can only enter numbers!")
         except Exception:
             print("Something went wrong! Please try again")
     return name, monthly_salary, mandatory_expenses
+
+def main():
+    print("*************************** Personal Finance Tracker ***************************")
+    name, monthly_salary, mandatory_expenses = validation()
+    user = PersonalFinance(name=name, monthly_salary=monthly_salary, mandatory_expenses=mandatory_expenses)
+    print("--------------------------------------------")
+    print(f"Name: {user.name}")
+    print(f"Salary: ${user.monthly_salary:.2f}")
+    print(f"Expenses: ${user.mandatory_expenses:.2f}")
+    print(f"Savings: ${user.savings():.2f}")
+    print(f"Luxury: ${user.luxury():.2f}")
+    print("--------------------------------------------")
+    print("********************************************************************************")
+
+if __name__ == "__main__":
+    main()
